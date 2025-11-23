@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morphing Tab Bar Icon-Text</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 100%;
+        height: 100vh;
+        background: #0c0c0d;
+        display: grid;
+        place-content: center;
+        font-family: monospace;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 15px;
+        padding: 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px #00ffc8;
+      }
+      .tab {
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: relative;
+        color: #fff;
+        font-size: 20px;
+      }
+      .tab.active {
+        background: rgba(255, 255, 255, 0.25);
+        padding: 12px 28px;
+      }
+      .tab:active::after {
+        content: attr(data-label);
+        position: absolute;
+        top: 50%;
+        transform: translateX(-50%);
+        left: 50%;
+        font-size: 18px;
+        opacity: 1s;
+        transform: translate(-50%, -50%);
+      }
+      .tab::after {
+        content: "";
+        opacity: 0;
+        transition: 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tabs">
+      <div class="tab active" data-label="Home">🏠</div>
+      <div class="tab" data-label="Search">🔍</div>
+      <div class="tab" data-label="Profile">👤</div>
+      <div class="tab" data-label="Settings">⚙</div>
+    </div>
+    <script>
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.addEventListener("click", () => {
+          document.querySelector(".active")?.classList.remove("active");
+          t.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
